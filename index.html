@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdeaForge AI — Turn ideas into reality</title>
+  <style>
+    :root{--bg:#0b0d12;--panel:#121620;--panel2:#181e2a;--line:#252d3b;--text:#eef2f8;--muted:#98a3b5;--accent:#9b7bff;--accent2:#5bd6c4}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#211b3c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+    button,textarea{font:inherit}.app{max-width:1200px;margin:auto;min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+    aside{border-right:1px solid var(--line);padding:26px 18px;background:#0c0f16d9}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px;margin:4px 8px 36px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#111;font-weight:900}
+    .navlabel{font-size:11px;color:#748096;text-transform:uppercase;letter-spacing:1.4px;margin:20px 10px 9px}.nav button{width:100%;display:flex;gap:11px;align-items:center;text-align:left;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:10px;cursor:pointer;margin:3px 0}.nav button:hover,.nav button.active{background:var(--panel2);color:var(--text)}.nav .ico{width:20px;text-align:center}
+    .sidefoot{position:sticky;top:calc(100vh - 100px);margin:45px 7px 0;color:var(--muted);font-size:12px}.sidefoot span{color:var(--accent2)}
+    main{padding:34px clamp(18px,5vw,64px);display:flex;flex-direction:column;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:#141925;color:var(--muted);padding:7px 11px;border-radius:999px;font-size:12px}.hero{max-width:760px;margin:13vh auto 35px;text-align:center;width:100%}.eyebrow{color:var(--accent2);font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:15px 0}.gradient{background:linear-gradient(90deg,#bba7ff,#65e0cf);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:560px;margin:0 auto 28px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}.card{background:linear-gradient(145deg,#171d29,#111620);border:1px solid var(--line);border-radius:15px;padding:17px;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-2px);border-color:#7160b9}.card .symbol{font-size:22px}.card h3{margin:9px 0 3px;font-size:15px}.card p{font-size:12px;margin:0;color:var(--muted)}
+    .chat{max-width:850px;width:100%;margin:0 auto;display:none;flex:1;flex-direction:column}.chathead{padding:10px 0 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chathead h2{font-size:19px;margin:0}.messages{flex:1;overflow:auto;padding:22px 0;min-height:250px}.msg{max-width:85%;padding:13px 16px;border-radius:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.user{margin-left:auto;background:#30284d;border:1px solid #51427e}.ai{background:var(--panel);border:1px solid var(--line)}.typing{color:var(--muted);font-size:13px;padding:8px}.composer{border:1px solid #343d4e;background:#141a25;border-radius:16px;padding:10px;display:flex;gap:10px;align-items:flex-end}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:180px;background:transparent;border:0;outline:0;color:var(--text);padding:10px}.send{border:0;border-radius:11px;background:linear-gradient(135deg,var(--accent),#7560d8);color:white;font-weight:700;padding:12px 18px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}.hint{text-align:center;color:#778196;font-size:11px;margin:10px}.newchat{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:8px 11px;cursor:pointer}.error{color:#ffb0b0}
+    @media(max-width:760px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 15px}.brand{margin:0 4px 10px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto;padding:8px 10px}.hero{margin:8vh auto 25px}main{padding:20px 16px}.cards{grid-template-columns:1fr}.chat{min-height:70vh}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">✦</div>IdeaForge AI</div>
+    <div class="navlabel">Workspace</div>
+    <nav class="nav">
+      <button class="active" data-mode="assistant"><span class="ico">✧</span> AI Assistant</button>
+      <button data-mode="ideas"><span class="ico">💡</span> Idea Generator</button>
+      <button data-mode="startup"><span class="ico">🚀</span> Startup Builder</button>
+      <button data-mode="coding"><span class="ico">⌘</span> Coding Assistant</button>
+    </nav>
+    <div class="sidefoot">Made to turn curiosity into <span>creation.</span></div>
+  </aside>
+  <main>
+    <div class="top"><span class="pill">✦ Powered by Gemini</span><span class="pill" id="status">Ready</span></div>
+    <section class="hero" id="home">
+      <div class="eyebrow">Your ideas deserve to exist</div>
+      <h1>Think bigger.<br><span class="gradient">Build something real.</span></h1>
+      <p>Meet your creative co-pilot. Explore ideas, shape a startup, solve problems, and bring your next project to life.</p>
+      <div class="cards">
+        <div class="card" data-prompt="Help me brainstorm original and useful project ideas. Ask me about my interests and constraints first."><div class="symbol">💡</div><h3>Generate an idea</h3><p>Discover creative ideas worth exploring.</p></div>
+        <div class="card" data-prompt="Help me build a startup concept step by step. Start by asking what problem I want to solve."><div class="symbol">🚀</div><h3>Build a startup</h3><p>Turn a problem into a practical plan.</p></div>
+        <div class="card" data-prompt="Act as my coding assistant. Help me plan, write, and understand code clearly."><div class="symbol">⌘</div><h3>Code something</h3><p>Plan features and work through code.</p></div>
+        <div class="card" data-prompt="Help me think through a challenge. Ask clarifying questions and give practical next steps."><div class="symbol">✧</div><h3>Think it through</h3><p>Get help with your next big question.</p></div>
+      </div>
+    </section>
+    <section class="chat" id="chat">
+      <div class="chathead"><h2 id="chatTitle">AI Assistant</h2><button class="newchat" id="newChat">＋ New chat</button></div>
+      <div class="messages" id="messages"><div class="msg ai">Welcome to IdeaForge AI. What would you like to create today?</div></div>
+      <div class="composer"><textarea id="prompt" placeholder="Describe your idea or ask a question..."></textarea><button class="send" id="send">Send ↗</button></div>
+      <div class="hint">IdeaForge AI can make mistakes. Check important information.</div>
+    </section>
+  </main>
+</div>
+<script>
+const home=document.getElementById('home'), chat=document.getElementById('chat'), messages=document.getElementById('messages'), promptBox=document.getElementById('prompt'), statusEl=document.getElementById('status');
+let mode='assistant', history=[];
+const names={assistant:'AI Assistant',ideas:'Idea Generator',startup:'Startup Builder',coding:'Coding Assistant'};
+function openChat(nextMode=mode, starter=''){
+  mode=nextMode; home.style.display='none'; chat.style.display='flex';
+  document.getElementById('chatTitle').textContent=names[mode];
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  if(starter){promptBox.value=starter;promptBox.focus();}
+}
+function addMessage(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>openChat(b.dataset.mode)));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openChat('assistant',c.dataset.prompt)));
+document.getElementById('newChat').addEventListener('click',()=>{history=[];messages.innerHTML='<div class="msg ai">New conversation started. What are we creating?</div>';});
+async function send(){
+ const text=promptBox.value.trim(); if(!text)return;
+ openChat(); addMessage(text,'user'); promptBox.value=''; history.push({role:'user',content:text});
+ const waiting=addMessage('Thinking…','ai'); document.getElementById('send').disabled=true;statusEl.textContent='Thinking';
+ try{
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});
+  const data=await res.json(); if(!res.ok)throw new Error(data.error||'Request failed');
+  waiting.textContent=data.reply;history.push({role:'assistant',content:data.reply});statusEl.textContent='Ready';
+ }catch(err){waiting.textContent='Sorry, something went wrong: '+err.message;waiting.classList.add('error');statusEl.textContent='Error';}
+ finally{document.getElementById('send').disabled=false;messages.scrollTop=messages.scrollHeight;promptBox.focus();}
+}
+document.getElementById('send').addEventListener('click',send);
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+</script>
+</body>
+</html>
